@@ -17,32 +17,35 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.lesnik.R
 import com.example.lesnik.features.libraryCatalog.LibraryCatalogScreen
 import com.example.lesnik.features.savedBooks.SavedBooksScreen
 
 private val libraryBottomItems = listOf(
-    BottomNavItem("Библиотека", Icons.AutoMirrored.Outlined.MenuBook),
-    BottomNavItem("Сохранённое", Icons.Outlined.BookmarkBorder)
+    BottomNavItem(R.string.library_title, Icons.AutoMirrored.Outlined.MenuBook),
+    BottomNavItem(R.string.library_saved, Icons.Outlined.BookmarkBorder)
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibraryScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    startOnSaved: Boolean = false
 ) {
-    val pagerState = rememberPagerState(pageCount = { libraryBottomItems.size })
+    val pagerState = rememberPagerState(initialPage = if (startOnSaved) 1 else 0, pageCount = { libraryBottomItems.size })
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
         containerColor = MyBackground,
         topBar = {
             TopAppBar(
-                title = { Text("ЛЕСНИК") },
+                title = { Text(stringResource(R.string.brand_name)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Назад"
+                            contentDescription = stringResource(R.string.action_back)
                         )
                     }
                 },
