@@ -7,4 +7,16 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- App theme colors -->
+    <color name="my_background">#FFF4F1EA</color>
+    <color name="lesnik_bar_bg">#FFFAF8F4</color>
+    <color name="lesnik_green">#FF2E4434</color>
+    <color name="lesnik_indicator">#FFDCE5DC</color>
+    <color name="lesnik_unselected">#FF6E6C64</color>
+    <color name="lesnik_card_bg">#FFFAF8F4</color>
+    <color name="lesnik_border">#FFDDD8CD</color>
+    <color name="lesnik_sand_badge">#FFDDD4C4</color>
+    <color name="lesnik_text_primary">#FF232722</color>
+    <color name="lesnik_text_secondary">#FF706E65</color>
 </resources>

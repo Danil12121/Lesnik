@@ -11,19 +11,25 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.integerResource
+import com.example.lesnik.R
+import com.example.lesnik.features.preyList.PreyItem
 import com.example.lesnik.features.preyList.PreyListScreen
 import com.example.lesnik.features.profile.ProfileScreen
+import com.example.lesnik.features.regionsList.RegionItem
 import com.example.lesnik.features.regionsList.RegionsListScreen
+import com.example.lesnik.ui.theme.MyBackground
 
 private val mainBottomItems = listOf(
-    BottomNavItem("Регионы", Icons.Outlined.Map),
-    BottomNavItem("Дичь", Icons.Outlined.Pets),
-    BottomNavItem("Профиль", Icons.Outlined.Person)
+    BottomNavItem(R.string.nav_regions, Icons.Outlined.Map),
+    BottomNavItem(R.string.nav_prey, Icons.Outlined.Pets),
+    BottomNavItem(R.string.nav_profile, Icons.Outlined.Person)
 )
 
 @Composable
 fun MainScreen(
-    onOpenLibrary: () -> Unit,
+    onRegionClick: (RegionItem) -> Unit,
+    onPreyClick: (PreyItem) -> Unit,
     onLogout: () -> Unit
 ) {
     val pagerState = rememberPagerState(pageCount = { mainBottomItems.size })
@@ -42,16 +48,12 @@ fun MainScreen(
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.padding(paddingValues),
-            beyondViewportPageCount = 1
+            beyondViewportPageCount = integerResource(R.integer.pager_beyond_viewport_count)
         ) { page ->
             when (page) {
-                0 -> RegionsListScreen()
-                1 -> PreyListScreen(
-                    onOpenLibrary = onOpenLibrary
-                )
-                2 -> ProfileScreen(
-                    onLogout = onLogout
-                )
+                0 -> RegionsListScreen(onRegionClick = onRegionClick)
+                1 -> PreyListScreen(onPreyClick = onPreyClick)
+                2 -> ProfileScreen(onLogout = onLogout)
             }
         }
     }

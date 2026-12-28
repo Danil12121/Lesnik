@@ -7,21 +7,19 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import com.example.lesnik.ui.theme.LesnikBarBg
+import com.example.lesnik.ui.theme.LesnikGreen
+import com.example.lesnik.ui.theme.LesnikIndicator
+import com.example.lesnik.ui.theme.LesnikUnselected
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 data class BottomNavItem(
-    val title: String,
+    val titleRes: Int,
     val icon: ImageVector
 )
-
-val MyBackground = Color(0xFFF4F1EA)
-val LesnikBarBg = Color(0xFFFAF8F4)
-val LesnikGreen = Color(0xFF2E4434)
-val LesnikIndicator = Color(0xFFDCE5DC)
-val LesnikUnselected = Color(0xFF6E6C64)
 
 @Composable
 fun AppBottomBar(
@@ -34,6 +32,7 @@ fun AppBottomBar(
     ) {
         items.forEachIndexed { index, item ->
             val selected = pagerState.currentPage == index
+            val titleText = stringResource(item.titleRes)
             NavigationBarItem(
                 selected = selected,
                 onClick = {
@@ -46,10 +45,10 @@ fun AppBottomBar(
                 icon = {
                     Icon(
                         imageVector = item.icon,
-                        contentDescription = item.title
+                        contentDescription = titleText
                     )
                 },
-                label = { Text(text = item.title) },
+                label = { Text(text = titleText) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = LesnikGreen,
                     selectedTextColor = LesnikGreen,
