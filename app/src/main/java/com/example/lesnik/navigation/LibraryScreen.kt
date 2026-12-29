@@ -26,28 +26,32 @@ import com.example.lesnik.ui.theme.LesnikGreen
 import com.example.lesnik.ui.theme.MyBackground
 
 private val libraryBottomItems = listOf(
-    BottomNavItem(R.string.nav_library, Icons.AutoMirrored.Outlined.MenuBook),
-    BottomNavItem(R.string.nav_saved, Icons.Outlined.BookmarkBorder)
+    BottomNavItem(R.string.library_title, Icons.AutoMirrored.Outlined.MenuBook),
+    BottomNavItem(R.string.library_saved, Icons.Outlined.BookmarkBorder)
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LibraryScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    startOnSaved: Boolean = false
 ) {
-    val pagerState = rememberPagerState(pageCount = { libraryBottomItems.size })
+    val pagerState = rememberPagerState(
+        initialPage = if (startOnSaved) 1 else 0,
+        pageCount = { libraryBottomItems.size }
+    )
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
         containerColor = MyBackground,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.app_header_brand)) },
+                title = { Text(stringResource(R.string.brand_name)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.nav_back_desc)
+                            contentDescription = stringResource(R.string.action_back)
                         )
                     }
                 },

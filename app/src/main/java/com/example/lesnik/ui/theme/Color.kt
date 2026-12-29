@@ -6,13 +6,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import com.example.lesnik.R
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val Purple80: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = colorResource(R.color.purple_80)
+val PurpleGrey80: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = colorResource(R.color.purple_grey_80)
+val Pink80: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = colorResource(R.color.pink_80)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val Purple40: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = colorResource(R.color.purple_40)
+val PurpleGrey40: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = colorResource(R.color.purple_grey_40)
+val Pink40: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = colorResource(R.color.pink_40)
 
 val MyBackground: Color
     @Composable
