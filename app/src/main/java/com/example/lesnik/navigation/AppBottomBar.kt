@@ -37,7 +37,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 data class BottomNavItem(
-    @param:StringRes val title: Int,
+    val title: Int,
     val icon: ImageVector? = null,
     val iconRes: Int? = null
 )
@@ -69,6 +69,7 @@ fun AppBottomBar(
         ) {
             items.forEachIndexed { index, item ->
                 val selected = pagerState.currentPage == index
+                val titleText = stringResource(item.title)
                 NavigationBarItem(
                     selected = selected,
                     onClick = {
@@ -79,22 +80,29 @@ fun AppBottomBar(
                     icon = {
                         if (item.iconRes != null && (selected || item.icon == null)) {
                             Icon(
-                                painterResource(item.iconRes),
-                                contentDescription = null,
+                                painter = painterResource(item.iconRes),
+                                contentDescription = titleText,
                                 modifier = Modifier.size(23.dp),
                                 tint = if (item.icon == null) LocalContentColor.current else Color.Unspecified
                             )
                         } else {
-                            Icon(imageVector = requireNotNull(item.icon), contentDescription = null)
+                            Icon(
+                                imageVector = requireNotNull(item.icon),
+                                contentDescription = titleText
+                            )
                         }
                     },
                     label = {
-                        val title = stringResource(item.title)
                         if (useMainStyle) {
-                            Text(title, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+                            Text(
+                                text = titleText,
+                                fontSize = 12.sp,
+                                lineHeight = 16.sp,
+                                letterSpacing = 0.sp,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            )
                         } else {
-                            Text(title)
+                            Text(text = titleText)
                         }
                     },
                     colors = NavigationBarItemDefaults.colors(

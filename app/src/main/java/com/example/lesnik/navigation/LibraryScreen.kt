@@ -17,10 +17,13 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.integerResource
 import androidx.compose.ui.res.stringResource
 import com.example.lesnik.R
 import com.example.lesnik.features.libraryCatalog.LibraryCatalogScreen
 import com.example.lesnik.features.savedBooks.SavedBooksScreen
+import com.example.lesnik.ui.theme.LesnikGreen
+import com.example.lesnik.ui.theme.MyBackground
 
 private val libraryBottomItems = listOf(
     BottomNavItem(R.string.library_title, Icons.AutoMirrored.Outlined.MenuBook),
@@ -33,7 +36,10 @@ fun LibraryScreen(
     onBackClick: () -> Unit,
     startOnSaved: Boolean = false
 ) {
-    val pagerState = rememberPagerState(initialPage = if (startOnSaved) 1 else 0, pageCount = { libraryBottomItems.size })
+    val pagerState = rememberPagerState(
+        initialPage = if (startOnSaved) 1 else 0,
+        pageCount = { libraryBottomItems.size }
+    )
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
@@ -67,7 +73,7 @@ fun LibraryScreen(
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.padding(paddingValues),
-            beyondViewportPageCount = 1
+            beyondViewportPageCount = integerResource(R.integer.pager_beyond_viewport_count)
         ) { page ->
             when (page) {
                 0 -> LibraryCatalogScreen()

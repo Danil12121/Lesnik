@@ -7,5 +7,5 @@ import com.example.lesnik.features.PlaceholderContainer
 
 @Composable
 fun SavedBooksScreen() {
-    PlaceholderContainer(title = stringResource(R.string.library_saved))
+    PlaceholderContainer(title = stringResource(R.string.saved_title))
 }
