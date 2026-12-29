@@ -1,4 +1,5 @@
 package com.example.lesnik.features
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,9 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.example.lesnik.navigation.LesnikGreen
-import com.example.lesnik.navigation.MyBackground
+import androidx.compose.ui.res.dimensionResource
+import com.example.lesnik.R
+import com.example.lesnik.ui.theme.LesnikGreen
+import com.example.lesnik.ui.theme.MyBackground
 
 @Composable
 fun PlaceholderContainer(
@@ -32,7 +34,7 @@ fun PlaceholderContainer(
             color = LesnikGreen
         )
         if (action != null) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_16)))
             action()
         }
     }

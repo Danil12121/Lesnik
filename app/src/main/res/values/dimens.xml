@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing & Padding -->
+    <dimen name="spacing_2">2dp</dimen>
+    <dimen name="spacing_4">4dp</dimen>
+    <dimen name="spacing_5">5dp</dimen>
+    <dimen name="spacing_6">6dp</dimen>
+    <dimen name="spacing_8">8dp</dimen>
+    <dimen name="spacing_10">10dp</dimen>
+    <dimen name="spacing_12">12dp</dimen>
+    <dimen name="spacing_14">14dp</dimen>
+    <dimen name="spacing_16">16dp</dimen>
+    <dimen name="spacing_20">20dp</dimen>
+    <dimen name="spacing_24">24dp</dimen>
+    <dimen name="spacing_32">32dp</dimen>
+
+    <!-- Component Sizes -->
+    <dimen name="border_width">1dp</dimen>
+    <dimen name="icon_size_sort">18dp</dimen>
+    <dimen name="icon_size_prey_category">34dp</dimen>
+    <dimen name="card_badge_width_prey">92dp</dimen>
+    <dimen name="card_badge_width_region">88dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="corner_radius_chip">50dp</dimen>
+    <dimen name="corner_radius_card">16dp</dimen>
+    <dimen name="corner_radius_search">14dp</dimen>
+    <dimen name="corner_radius_sort">12dp</dimen>
+
+    <!-- Font Sizes -->
+    <dimen name="font_size_11">11sp</dimen>
+    <dimen name="font_size_12">12sp</dimen>
+    <dimen name="font_size_13">13sp</dimen>
+    <dimen name="font_size_14">14sp</dimen>
+    <dimen name="font_size_15">15sp</dimen>
+    <dimen name="font_size_16">16sp</dimen>
+    <dimen name="font_size_18">18sp</dimen>
+    <dimen name="font_size_19">19sp</dimen>
+    <dimen name="font_size_22">22sp</dimen>
+    <dimen name="font_size_28">28sp</dimen>
+
+    <!-- Line Heights -->
+    <dimen name="line_height_16">16sp</dimen>
+    <dimen name="line_height_19">19sp</dimen>
+    <dimen name="line_height_24">24sp</dimen>
+    <dimen name="line_height_28">28sp</dimen>
+
+    <!-- Letter Spacing -->
+    <item name="letter_spacing_0" type="dimen">0sp</item>
+    <item name="letter_spacing_0_5" type="dimen">0.5sp</item>
+    <item name="letter_spacing_0_8" type="dimen">0.8sp</item>
+    <item name="letter_spacing_1_6" type="dimen">1.6sp</item>
+</resources>
