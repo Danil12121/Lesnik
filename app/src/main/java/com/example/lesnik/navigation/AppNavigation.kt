@@ -17,9 +17,11 @@ import com.example.lesnik.SessionManager
 import com.example.lesnik.features.MockData
 import com.example.lesnik.features.PlaceholderContainer
 import com.example.lesnik.features.login.LoginScreen
+import com.example.lesnik.hunting.HuntingScreen
 
 object Routes {
     const val LOGIN = "login"
+    const val HUNTING = "hunting_map"
     const val MAIN = "main"
     const val LIBRARY = "library"
     const val LOGIN_ROUTE = "$LOGIN?register={register}"
@@ -79,8 +81,10 @@ fun AppNavigation() {
         composable(Routes.MAIN) {
             MainScreen(
                 profileName = profileName,
-                onRegionClick = { region ->
-                    navController.navigate(Routes.regionDetail(region.id))
+                onRegionClick = {
+                    navController.navigate(Routes.HUNTING) {
+                        launchSingleTop = true
+                    }
                 },
                 onPreyClick = { prey ->
                     navController.navigate(Routes.preyDetail(prey.id))
@@ -100,6 +104,10 @@ fun AppNavigation() {
                     }
                 }
             )
+        }
+
+        composable(Routes.HUNTING) {
+            HuntingScreen(onExit = { navController.popBackStack() })
         }
 
         composable(
