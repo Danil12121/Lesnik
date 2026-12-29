@@ -1,6 +1,5 @@
 package com.example.lesnik.features.preyList
 
-import androidx.annotation.StringRes
 import com.example.lesnik.R
 
 enum class PreyCategory(val titleRes: Int) {

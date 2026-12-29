@@ -18,8 +18,9 @@
     <dimen name="border_width">1dp</dimen>
     <dimen name="icon_size_sort">18dp</dimen>
     <dimen name="icon_size_prey_category">34dp</dimen>
-    <dimen name="card_badge_width_prey">92dp</dimen>
-    <dimen name="card_badge_width_region">88dp</dimen>
+    <dimen name="card_badge_width">90dp</dimen>
+    <dimen name="card_badge_width_prey">90dp</dimen>
+    <dimen name="card_badge_width_region">90dp</dimen>
 
     <!-- Corner Radii -->
     <dimen name="corner_radius_chip">50dp</dimen>

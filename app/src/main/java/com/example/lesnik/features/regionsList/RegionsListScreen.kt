@@ -42,6 +42,7 @@ import com.example.lesnik.data.UiState
 import com.example.lesnik.features.common.AppFilterChip
 import com.example.lesnik.features.common.AppHeader
 import com.example.lesnik.features.common.AppSearchBar
+import com.example.lesnik.features.common.ChipGroup
 import com.example.lesnik.features.common.EmptyBlock
 import com.example.lesnik.features.common.ErrorBlock
 import com.example.lesnik.features.common.LoadingBlock
@@ -134,11 +135,8 @@ fun RegionsListContent(
         }
 
         item {
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_16)),
-                horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_8))
-            ) {
-                items(RegionFilter.entries) { filter ->
+            ChipGroup {
+                RegionFilter.entries.forEach { filter ->
                     AppFilterChip(
                         text = stringResource(filter.titleRes),
                         selected = selectedFilter == filter,

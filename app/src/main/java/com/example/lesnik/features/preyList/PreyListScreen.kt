@@ -42,6 +42,7 @@ import com.example.lesnik.data.UiState
 import com.example.lesnik.features.common.AppFilterChip
 import com.example.lesnik.features.common.AppHeader
 import com.example.lesnik.features.common.AppSearchBar
+import com.example.lesnik.features.common.ChipGroup
 import com.example.lesnik.features.common.EmptyBlock
 import com.example.lesnik.features.common.ErrorBlock
 import com.example.lesnik.features.common.LoadingBlock
@@ -130,11 +131,8 @@ fun PreyListContent(
         }
 
         item {
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_16)),
-                horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_8))
-            ) {
-                items(PreyCategory.entries) { category ->
+            ChipGroup {
+                PreyCategory.entries.forEach { category ->
                     AppFilterChip(
                         text = stringResource(category.titleRes),
                         selected = selectedCategory == category,
