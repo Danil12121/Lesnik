@@ -18,6 +18,8 @@ import com.example.lesnik.features.MockData
 import com.example.lesnik.features.PlaceholderContainer
 import com.example.lesnik.features.login.LoginScreen
 import com.example.lesnik.hunting.HuntingScreen
+import java.net.URLDecoder
+import java.net.URLEncoder
 
 object Routes {
     const val LOGIN = "login"
@@ -28,7 +30,19 @@ object Routes {
     const val LIBRARY_ROUTE = "$LIBRARY?saved={saved}"
     const val REGION_DETAIL = "region_detail/{regionId}"
     const val PREY_DETAIL = "prey_detail/{preyId}"
+    const val HUNTING_ROUTE = "$HUNTING?regionId={regionId}&regionName={regionName}"
 
+    fun hunting(regionId: Int? = null, regionName: String? = null): String {
+        return when {
+            regionId != null && !regionName.isNullOrEmpty() ->
+                "$HUNTING?regionId=$regionId&regionName=${URLEncoder.encode(regionName, "UTF-8")}"
+            regionId != null ->
+                "$HUNTING?regionId=$regionId"
+            !regionName.isNullOrEmpty() ->
+                "$HUNTING?regionName=${URLEncoder.encode(regionName, "UTF-8")}"
+            else -> HUNTING
+        }
+    }
     fun regionDetail(regionId: Int) = "region_detail/$regionId"
     fun preyDetail(preyId: Int) = "prey_detail/$preyId"
 }
@@ -74,15 +88,16 @@ fun AppNavigation() {
                     openMain()
                 },
                 onContinueAsGuest = ::openMain,
-                startWithRegistration = entry.arguments?.getBoolean("register") == true
+                startWithRegistration = entry.arguments?.getBoolean("register") == true,
+                onBackClick = if (fromProfile) { { navController.popBackStack() } } else null
             )
         }
 
         composable(Routes.MAIN) {
             MainScreen(
                 profileName = profileName,
-                onRegionClick = {
-                    navController.navigate(Routes.HUNTING) {
+                onRegionClick = { region ->
+                    navController.navigate(Routes.hunting(region.id, region.name)) {
                         launchSingleTop = true
                     }
                 },
@@ -106,8 +121,31 @@ fun AppNavigation() {
             )
         }
 
-        composable(Routes.HUNTING) {
-            HuntingScreen(onExit = { navController.popBackStack() })
+        composable(
+            route = Routes.HUNTING_ROUTE,
+            arguments = listOf(
+                navArgument("regionId") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                },
+                navArgument("regionName") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                }
+            )
+        ) { backStackEntry ->
+            val regionIdArg = backStackEntry.arguments?.getInt("regionId")?.takeIf { it != -1 }
+            val rawRegionNameArg = backStackEntry.arguments?.getString("regionName")?.takeIf { it.isNotEmpty() }
+            val regionNameArg = rawRegionNameArg?.let {
+                try { URLDecoder.decode(it, "UTF-8") } catch (_: Exception) { it }
+            }
+            val resolvedRegionName = regionNameArg ?: MockData.regions.find { it.id == regionIdArg }?.name
+
+            HuntingScreen(
+                regionId = regionIdArg,
+                regionName = resolvedRegionName,
+                onExit = { navController.popBackStack() }
+            )
         }
 
         composable(
@@ -131,7 +169,8 @@ fun AppNavigation() {
             val defaultRegionName = stringResource(R.string.default_region_name)
             val regionName = MockData.regions.find { it.id == regionId }?.name ?: defaultRegionName
             PlaceholderContainer(
-                title = stringResource(R.string.region_detail_placeholder, regionName)
+                title = stringResource(R.string.region_detail_placeholder, regionName),
+                onBackClick = { navController.popBackStack() }
             )
         }
 
@@ -143,7 +182,8 @@ fun AppNavigation() {
             val defaultPreyName = stringResource(R.string.default_prey_name)
             val preyName = MockData.preyList.find { it.id == preyId }?.name ?: defaultPreyName
             PlaceholderContainer(
-                title = stringResource(R.string.prey_detail_placeholder, preyName)
+                title = stringResource(R.string.prey_detail_placeholder, preyName),
+                onBackClick = { navController.popBackStack() }
             )
         }
     }

@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lesnik.R
+import com.example.lesnik.features.common.AppBackButton
 import com.example.lesnik.features.libraryCatalog.LibraryCatalogScreen
 import com.example.lesnik.features.savedBooks.SavedBooksScreen
 import com.example.lesnik.features.literature.*
@@ -59,10 +60,10 @@ fun LibraryScreen(onBackClick: () -> Unit, startOnSaved: Boolean = false) {
                 Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp)
                     .heightIn(min = if (current == null) 48.dp else 64.dp),
                     verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { if (current == null) onBackClick() else currentId = null }) {
-                        Image(painterResource(if (current == null) R.drawable.lit_back else R.drawable.lit_readerback),
-                            "Назад", Modifier.size(20.dp))
-                    }
+                    AppBackButton(
+                        onClick = { if (current == null) onBackClick() else currentId = null },
+                        iconRes = if (current == null) R.drawable.lit_back else R.drawable.lit_readerback
+                    )
                     if (current == null) {
                         Text("ЛЕСНИК", color = Brown, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp)
                     } else {

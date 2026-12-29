@@ -23,7 +23,8 @@ fun MapScreen(
     areas: List<HuntingArea>,
     selectedId: Int,
     onSelect: (Int) -> Unit,
-    onOpen: (Int) -> Unit
+    onOpen: (Int) -> Unit,
+    regionName: String = stringResource(R.string.hunting_region_name)
 ) {
 
     var filter by rememberSaveable {
@@ -72,7 +73,7 @@ fun MapScreen(
 
         // Название региона
         Text(
-            text = stringResource(R.string.hunting_region_name),
+            text = regionName,
             fontSize = 30.sp,
             fontFamily = FontFamily.Serif
         )

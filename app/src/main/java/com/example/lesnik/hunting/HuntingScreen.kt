@@ -12,16 +12,27 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.lesnik.R
+import com.example.lesnik.features.MockData
+import com.example.lesnik.features.common.AppBackButton
 import kotlinx.coroutines.CancellationException
 
 @Composable
-fun HuntingScreen(onExit: () -> Unit) {
+fun HuntingScreen(
+    regionId: Int? = null,
+    regionName: String? = null,
+    onExit: () -> Unit
+) {
     val context = LocalContext.current.applicationContext
     var selectedId by rememberSaveable { mutableIntStateOf(2) }
     var detail by rememberSaveable { mutableStateOf<Int?>(null) }
     var attempt by remember { mutableIntStateOf(0) }
     val requestedId = detail
     var state by remember(requestedId, attempt) { mutableStateOf<UiState>(UiState.Loading) }
+
+    val currentRegionName = regionName
+        ?: MockData.regions.find { it.id == regionId }?.name
+        ?: stringResource(R.string.hunting_region_name)
+
     LaunchedEffect(requestedId, attempt) {
         state = try {
             val data = DataRepository.loadAreas(context, requestedId)
@@ -46,7 +57,14 @@ fun HuntingScreen(onExit: () -> Unit) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().safeDrawingPadding()) {
                 if (requestedId == null || state !is UiState.Success) {
-                    TextButton(onClick = back) { Text(stringResource(R.string.back)) }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 4.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AppBackButton(onClick = back)
+                    }
                 }
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                     when (val result = state) {
@@ -59,8 +77,13 @@ fun HuntingScreen(onExit: () -> Unit) {
                             Button(onClick = { attempt++ }) { Text(stringResource(R.string.retry)) }
                         }
                         is UiState.Success -> if (requestedId == null) {
-                            MapScreen(areas = result.areas, selectedId = selectedId,
-                                onSelect = { selectedId = it }, onOpen = { detail = it })
+                            MapScreen(
+                                areas = result.areas,
+                                selectedId = selectedId,
+                                onSelect = { selectedId = it },
+                                onOpen = { detail = it },
+                                regionName = currentRegionName
+                            )
                         } else {
                             DetailScreen(area = result.areas.first(), onBack = back)
                         }

@@ -1,6 +1,7 @@
 package com.example.lesnik.hunting
 
 import com.example.lesnik.R
+import com.example.lesnik.features.common.AppBackButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -42,16 +43,9 @@ fun DetailScreen(
     ) {
 
         // Кнопка возврата
-        TextButton(
+        AppBackButton(
             onClick = onBack
-        ) {
-
-            Text(
-                text = "← " +
-                        stringResource(R.string.hunting_back),
-                color = green
-            )
-        }
+        )
 
         // Название хозяйства
         Text(

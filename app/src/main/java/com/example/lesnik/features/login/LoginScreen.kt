@@ -63,6 +63,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lesnik.R
+import com.example.lesnik.features.common.AppBackButton
 import com.example.lesnik.features.AccountButton
 import com.example.lesnik.features.AccountLoading
 import com.example.lesnik.features.AccountMockData
@@ -84,7 +85,8 @@ private val InputError: Color
 fun LoginScreen(
     onLogin: (String?) -> Unit,
     onContinueAsGuest: () -> Unit,
-    startWithRegistration: Boolean = false
+    startWithRegistration: Boolean = false,
+    onBackClick: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
     var registering by rememberSaveable { mutableStateOf(startWithRegistration) }
@@ -128,7 +130,13 @@ fun LoginScreen(
         }
     }
 
-    BackHandler(enabled = registering) { showRegistration(false) }
+    BackHandler(enabled = registering || onBackClick != null) {
+        if (registering && !startWithRegistration) {
+            showRegistration(false)
+        } else {
+            onBackClick?.invoke()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -139,8 +147,23 @@ fun LoginScreen(
             .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp)
-            .padding(top = 32.dp, bottom = 24.dp)
+            .padding(top = 16.dp, bottom = 24.dp)
     ) {
+        if (registering || onBackClick != null) {
+            AppBackButton(
+                onClick = {
+                    if (registering && !startWithRegistration) {
+                        showRegistration(false)
+                    } else if (onBackClick != null) {
+                        onBackClick()
+                    } else {
+                        showRegistration(false)
+                    }
+                },
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+        }
+
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(R.drawable.lesnik_mark), contentDescription = null, modifier = Modifier.size(48.dp))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
