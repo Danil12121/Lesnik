@@ -17,6 +17,7 @@ import com.example.lesnik.SessionManager
 import com.example.lesnik.features.MockData
 import com.example.lesnik.features.PlaceholderContainer
 import com.example.lesnik.features.login.LoginScreen
+import com.example.lesnik.features.preyList.PreyDetailScreen
 import com.example.lesnik.hunting.HuntingScreen
 import java.net.URLDecoder
 import java.net.URLEncoder
@@ -144,7 +145,10 @@ fun AppNavigation() {
             HuntingScreen(
                 regionId = regionIdArg,
                 regionName = resolvedRegionName,
-                onExit = { navController.popBackStack() }
+                onExit = { navController.popBackStack() },
+                onPreyClick = { preyId ->
+                    navController.navigate(Routes.preyDetail(preyId))
+                }
             )
         }
 
@@ -178,12 +182,15 @@ fun AppNavigation() {
             route = Routes.PREY_DETAIL,
             arguments = listOf(navArgument("preyId") { type = NavType.IntType })
         ) { backStackEntry ->
-            val preyId = backStackEntry.arguments?.getInt("preyId")
-            val defaultPreyName = stringResource(R.string.default_prey_name)
-            val preyName = MockData.preyList.find { it.id == preyId }?.name ?: defaultPreyName
-            PlaceholderContainer(
-                title = stringResource(R.string.prey_detail_placeholder, preyName),
-                onBackClick = { navController.popBackStack() }
+            val preyId = backStackEntry.arguments?.getInt("preyId") ?: 1
+            PreyDetailScreen(
+                preyId = preyId,
+                onBackClick = { navController.popBackStack() },
+                onOpenLibrary = {
+                    navController.navigate(Routes.LIBRARY) {
+                        launchSingleTop = true
+                    }
+                }
             )
         }
     }

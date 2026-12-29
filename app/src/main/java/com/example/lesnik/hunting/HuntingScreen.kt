@@ -20,7 +20,8 @@ import kotlinx.coroutines.CancellationException
 fun HuntingScreen(
     regionId: Int? = null,
     regionName: String? = null,
-    onExit: () -> Unit
+    onExit: () -> Unit,
+    onPreyClick: (Int) -> Unit = {}
 ) {
     val context = LocalContext.current.applicationContext
     var selectedId by rememberSaveable { mutableIntStateOf(2) }
@@ -85,7 +86,11 @@ fun HuntingScreen(
                                 regionName = currentRegionName
                             )
                         } else {
-                            DetailScreen(area = result.areas.first(), onBack = back)
+                            DetailScreen(
+                                area = result.areas.first(),
+                                onBack = back,
+                                onPreyClick = onPreyClick
+                            )
                         }
                     }
                 }

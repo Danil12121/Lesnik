@@ -1,9 +1,11 @@
 package com.example.lesnik.hunting
 
 import com.example.lesnik.R
+import com.example.lesnik.features.MockData
 import com.example.lesnik.features.common.AppBackButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,7 +25,8 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun DetailScreen(
     area: HuntingArea,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onPreyClick: (Int) -> Unit = {}
 ) {
 
     var showContacts by remember {
@@ -146,8 +149,15 @@ fun DetailScreen(
         } else {
 
             area.animals.forEach { animal ->
+                val preyId = MockData.preyList.find {
+                    it.name.contains(animal.name, ignoreCase = true) ||
+                            animal.name.contains(it.name, ignoreCase = true)
+                }?.id ?: 3
 
-                AnimalCard(animal)
+                AnimalCard(
+                    animal = animal,
+                    onClick = { onPreyClick(preyId) }
+                )
             }
         }
 
@@ -211,7 +221,10 @@ fun DetailScreen(
 
 // Отдельная карточка животного
 @Composable
-fun AnimalCard(animal: Animal) {
+fun AnimalCard(
+    animal: Animal,
+    onClick: (() -> Unit)? = null
+) {
 
     val green = colorResource(R.color.forest)
     val beige = colorResource(R.color.beige)
@@ -229,6 +242,13 @@ fun AnimalCard(animal: Animal) {
                 1.dp,
                 colorResource(R.color.border),
                 RoundedCornerShape(14.dp)
+            )
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable { onClick() }
+                } else {
+                    Modifier
+                }
             ),
 
         verticalAlignment =

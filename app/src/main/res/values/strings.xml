@@ -180,6 +180,25 @@
     <string name="book_author_format">Автор: %1$s</string>
     <string name="book_category_format">%1$s • %2$s</string>
 
+    <!-- Prey Details -->
+    <string name="to_literature">К литературе</string>
+    <string name="prey_desc_moose">Крупный лесной зверь. В Тверской области встречается в лесных и заболоченных угодьях.</string>
+    <string name="prey_location_moose">Район · оз. Селигер</string>
+    <string name="prey_desc_capercaillie">Крупная птица семейства фазановых. Обитает в хвойных и смешанных лесах.</string>
+    <string name="prey_location_capercaillie">Район · Вышневолоцкий озерный край</string>
+    <string name="prey_desc_boar">Всеядное парнокопытное млекопитающее. Предпочитает лиственные и смешанные леса с болотами.</string>
+    <string name="prey_location_boar">Район · Завидовское хозяйство</string>
+    <string name="prey_desc_roe_deer">Небольшой изящный олень. Обитает в редколесьях, на опушках и в поймах рек.</string>
+    <string name="prey_location_roe_deer">Район · Старицкий район</string>
+    <string name="prey_desc_mallard">Самая известная водоплавающая птица. Заселяет любые пресноводные водоемы и озера.</string>
+    <string name="prey_location_mallard">Район · оз. Селигер</string>
+    <string name="prey_desc_hare">Лесной заяц, меняющий окрас на зимний период. Обитает в хвойных и смешанных лесах.</string>
+    <string name="prey_location_hare">Район · Осташковский район</string>
+    <string name="prey_desc_black_grouse">Птица отряда курообразных. Встречается на лесных опушках, полях и верховых болотах.</string>
+    <string name="prey_location_black_grouse">Район · Бежецкий район</string>
+    <string name="prey_desc_fox">Хищное млекопитающее семейства псовых. Распространена во всех типах угодий.</string>
+    <string name="prey_location_fox">Район · Кимрский район</string>
+
     <!-- Plurals -->
     <plurals name="profile_material_count">
         <item quantity="one">%1$d материал</item>
