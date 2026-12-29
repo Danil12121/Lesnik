@@ -46,12 +46,6 @@ fun PreyCard(
         modifier = modifier,
         titleFontSize = dimensionResource(R.dimen.font_size_19),
         badgeContent = {
-            Text(
-                text = stringResource(prey.category.titleRes),
-                fontSize = dimensionResource(R.dimen.font_size_11).value.sp,
-                color = badgeContentColor.copy(alpha = 0.85f)
-            )
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_10)))
             Icon(
                 imageVector = categoryIcon(prey.category),
                 contentDescription = prey.name,
