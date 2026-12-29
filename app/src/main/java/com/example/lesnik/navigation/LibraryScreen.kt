@@ -26,19 +26,20 @@ import com.example.lesnik.features.libraryCatalog.LibraryCatalogScreen
 import com.example.lesnik.features.savedBooks.SavedBooksScreen
 import com.example.lesnik.features.literature.*
 import kotlinx.coroutines.launch
+import androidx.core.content.edit
 
 @Composable
-fun LibraryScreen(onBackClick: () -> Unit) {
+fun LibraryScreen(onBackClick: () -> Unit, startOnSaved: Boolean = false) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("literature", Context.MODE_PRIVATE) }
     var saved by remember { mutableStateOf(prefs.getStringSet("saved", setOf("route")).orEmpty().toSet()) }
     val toggle: (String) -> Unit = { id ->
         saved = if (id in saved) saved - id else saved + id
-        prefs.edit().putStringSet("saved", saved).apply()
+        prefs.edit { putStringSet("saved", saved) }
     }
     var currentId by rememberSaveable { mutableStateOf<String?>(null) }
     val current = catalog.find { it.id == currentId }
-    val pager = rememberPagerState { 2 }
+    val pager = rememberPagerState(initialPage = if (startOnSaved) 1 else 0) { 2 }
     val scope = rememberCoroutineScope()
     val holder = rememberSaveableStateHolder()
     val list = rememberLazyListState()
