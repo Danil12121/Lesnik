@@ -7,10 +7,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.lesnik.SessionManager
+import com.example.lesnik.hunting.HuntingScreen
 import com.example.lesnik.features.login.LoginScreen
 
 object Routes {
     const val LOGIN = "login"
+    const val HUNTING = "hunting_map"
     const val MAIN = "main"
     const val LIBRARY = "library"
 }
@@ -42,6 +44,9 @@ fun AppNavigation() {
 
         composable(Routes.MAIN) {
             MainScreen(
+                onOpenHunting = {
+                    navController.navigate(Routes.HUNTING) { launchSingleTop = true }
+                },
                 onOpenLibrary = {
                     navController.navigate(Routes.LIBRARY) {
                         launchSingleTop = true
@@ -54,6 +59,10 @@ fun AppNavigation() {
                     }
                 }
             )
+        }
+
+        composable(Routes.HUNTING) {
+            HuntingScreen(onExit = { navController.popBackStack() })
         }
 
         composable(Routes.LIBRARY) {

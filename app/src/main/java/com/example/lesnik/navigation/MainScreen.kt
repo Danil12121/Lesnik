@@ -23,6 +23,7 @@ private val mainBottomItems = listOf(
 
 @Composable
 fun MainScreen(
+    onOpenHunting: () -> Unit,
     onOpenLibrary: () -> Unit,
     onLogout: () -> Unit
 ) {
@@ -45,7 +46,7 @@ fun MainScreen(
             beyondViewportPageCount = 1
         ) { page ->
             when (page) {
-                0 -> RegionsListScreen()
+                0 -> RegionsListScreen(onOpenHunting = onOpenHunting)
                 1 -> PreyListScreen(
                     onOpenLibrary = onOpenLibrary
                 )

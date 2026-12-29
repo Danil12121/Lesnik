@@ -1,0 +1,63 @@
+<resources>
+
+    <string name="hunting_app_name">Лесник</string>
+
+    <string name="hunting_region_name">Тверская область</string>
+
+    <string name="hunting_all">Все</string>
+
+    <string name="hunting_season_open">Сезон открыт</string>
+
+    <string name="hunting_season_closed">Сезон закрыт</string>
+
+    <string name="hunting_near">Рядом</string>
+
+    <string name="hunting_area_number">Угодье №%1$d</string>
+
+    <string name="hunting_open_area">Открыть угодье →</string>
+
+    <string name="hunting_area_size">Площадь: %1$d га</string>
+
+    <string name="hunting_distance">%1$d км</string>
+
+    <string name="hunting_animals">Водящаяся дичь</string>
+
+    <string name="hunting_animal_count">Видов: %1$d</string>
+
+    <string name="hunting_contacts">Контакты хозяйства</string>
+
+    <string name="hunting_back">Назад</string>
+
+    <string name="hunting_close">Закрыть</string>
+
+    <string name="hunting_loading">Загрузка данных…</string>
+
+    <string name="hunting_error">Ошибка загрузки данных</string>
+
+    <string name="hunting_retry">Повторить</string>
+
+    <string name="hunting_empty">Нет доступных данных</string>
+
+    <string name="hunting_marker">№%1$d</string>
+
+    <string name="hunting_zoom_in">+</string>
+
+    <string name="hunting_zoom_out">−</string>
+
+    <string name="hunting_map_hint">Нажмите на номер угодья</string>
+
+    <string name="hunting_demo">Учебные данные. Границы и сроки условные.</string>
+
+    <string name="hunting_osm_credit">© OpenStreetMap contributors</string>
+
+    <string name="hunting_demo_areas">Учебные границы</string>
+
+    <string name="hunting_tap_area">Нажмите на участок или его номер, чтобы открыть карточку.</string>
+
+    <string name="hunting_areas_title">Охотничьи угодья</string>
+
+    <string name="hunting_areas_count">Найдено: %1$d</string>
+
+    <string name="hunting_open_map">Карта охотничьих угодий</string>
+
+</resources>
