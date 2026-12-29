@@ -22,4 +22,37 @@
     <color name="hunting_forest">#344D3C</color>
     <color name="hunting_card">#FFFCF6</color>
 
+    <!-- App theme colors -->
+    <color name="my_background">#FFF4F1EA</color>
+    <color name="lesnik_bar_bg">#FFFAF8F4</color>
+    <color name="lesnik_card_bg">#FFFAF8F4</color>
+    <color name="lesnik_border">#FFDDD8CD</color>
+    <color name="lesnik_sand_badge">#FFDDD4C4</color>
+    <color name="lesnik_text_primary">#FF232722</color>
+    <color name="lesnik_text_secondary">#FF706E65</color>
+
+    <color name="lesnik_paper">#F5F1E8</color>
+    <color name="lesnik_leaf">#FFFCF6</color>
+    <color name="lesnik_pine">#354D3D</color>
+    <color name="lesnik_light_pine">#E4EADF</color>
+    <color name="lesnik_ink">#302B24</color>
+    <color name="lesnik_muted_ink">#716A5F</color>
+    <color name="lesnik_fiber">#D5CEBF</color>
+    <color name="lesnik_profile_border">#DCD7C9</color>
+    <color name="lesnik_wood">#EBDFCE</color>
+    <color name="lesnik_brand_subtitle">#78543B</color>
+    <color name="lesnik_input_error">#9E4034</color>
+
+    <color name="lesnik_background">#F4F1EA</color>
+    <color name="lesnik_bar_background">#FAF8F4</color>
+    <color name="lesnik_green">#2E4434</color>
+    <color name="lesnik_indicator">#DCE5DC</color>
+    <color name="lesnik_unselected">#6E6C64</color>
+
+    <color name="purple_80">#D0BCFF</color>
+    <color name="purple_grey_80">#CCC2DC</color>
+    <color name="pink_80">#EFB8C8</color>
+    <color name="purple_40">#6650A4</color>
+    <color name="purple_grey_40">#625B71</color>
+    <color name="pink_40">#7D5260</color>
 </resources>

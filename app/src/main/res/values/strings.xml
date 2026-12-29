@@ -1,31 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Lesnik</string>
+    <string name="app_header_brand">ЛЕСНИК</string>
+    <string name="brand_name">ЛЕСНИК</string>
+    <string name="brand_subtitle">КАРТА УГОДИЙ</string>
+    <string name="loading_data">Загрузка данных</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_ok">Понятно</string>
 
-    <string name="app_name">Лесник</string>
-
+    <!-- Hunting Map -->
     <string name="region_name">Тверская область</string>
     <string name="all">Все</string>
-    <string name="season_open">Сезон открыт</string>
-    <string name="season_closed">Сезон закрыт</string>
     <string name="near">Рядом</string>
-
     <string name="area_number">Угодье №%1$d</string>
     <string name="open_area">Открыть угодье →</string>
     <string name="area_size">Площадь: %1$d га</string>
     <string name="distance">%1$d км</string>
-
     <string name="animals">Водящаяся дичь</string>
     <string name="animal_count">Видов: %1$d</string>
-
     <string name="contacts">Контакты хозяйства</string>
     <string name="back">Назад</string>
     <string name="close">Закрыть</string>
-
     <string name="loading">Загрузка данных…</string>
     <string name="error">Ошибка загрузки данных</string>
     <string name="retry">Повторить</string>
     <string name="empty">Нет доступных данных</string>
-
     <string name="marker">№%1$d</string>
     <string name="zoom_in">+</string>
     <string name="zoom_out">−</string>
@@ -34,4 +35,184 @@
     <string name="areas_title">Охотничьи угодья</string>
     <string name="areas_count">Найдено: %1$d</string>
 
+    <!-- Navigation -->
+    <string name="nav_regions">Регионы</string>
+    <string name="nav_prey">Дичь</string>
+    <string name="nav_profile">Профиль</string>
+    <string name="nav_library">Библиотека</string>
+    <string name="nav_saved">Сохранённое</string>
+    <string name="nav_back_desc">Назад</string>
+    <string name="regions_tab">Регионы</string>
+    <string name="regions_title">Регионы охоты</string>
+    <string name="prey_tab">Дичь</string>
+    <string name="prey_title">Виды дичи</string>
+    <string name="library_title">Библиотека</string>
+    <string name="library_open">Перейти в библиотеку</string>
+    <string name="library_saved">Сохранённое</string>
+    <string name="saved_title">Сохранённое</string>
+
+    <!-- Login & Registration -->
+    <string name="login_screen_title">Экран входа</string>
+    <string name="login_button">Войти</string>
+    <string name="login_title">С возвращением</string>
+    <string name="login_intro">Войдите, чтобы продолжить работу\nс картой охотничьих угодий</string>
+    <string name="login_action">Войти</string>
+    <string name="login_existing_account">Уже есть аккаунт? Войти</string>
+    <string name="login_guest_action">Продолжить без регистрации</string>
+    <string name="register_title">Регистрация</string>
+    <string name="register_intro">Создайте аккаунт, чтобы сохранять угодья и материалы</string>
+    <string name="register_action">Зарегистрироваться</string>
+    <string name="register_submit">Создать аккаунт</string>
+    <string name="account_name_label">Имя</string>
+    <string name="account_name_placeholder">Как к вам обращаться</string>
+    <string name="account_name_required">Введите имя</string>
+    <string name="account_email_label">Электронная почта</string>
+    <string name="account_email_placeholder">example@mail.ru</string>
+    <string name="account_email_invalid">Введите корректную электронную почту</string>
+    <string name="account_password_label">Пароль</string>
+    <string name="account_password_required">Введите пароль</string>
+    <string name="account_password_min_length">Минимум %1$d символов</string>
+    <string name="account_password_hide">Скрыть пароль</string>
+    <string name="account_password_show">Показать пароль</string>
+    <string name="password_recovery_action">Забыли пароль?</string>
+    <string name="password_recovery_title">Восстановление пароля</string>
+    <string name="password_recovery_unavailable">Восстановление пароля пока недоступно.</string>
+
+    <!-- Profile -->
+    <string name="profile_screen_title">Профиль</string>
+    <string name="logout_button">Выйти</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_subtitle">Личные данные и сохранённые материалы</string>
+    <string name="profile_guest_title">Гостевой режим</string>
+    <string name="profile_guest_message">Для профиля, путёвок и сохранённых материалов нужен аккаунт.</string>
+    <string name="profile_guest_prompt">Войдите или зарегистрируйтесь</string>
+    <string name="profile_home_region">Домашний регион: %1$s</string>
+    <string name="profile_permit_active">Путёвка активна</string>
+    <string name="profile_permit_checkmark">✓</string>
+    <string name="profile_recent">Недавнее</string>
+    <string name="profile_recently_viewed">Недавно просмотрено</string>
+    <string name="profile_favorite_grounds">Избранные угодья</string>
+    <string name="profile_saved_books">Сохранённые книги</string>
+    <string name="profile_settings">Настройки аккаунта и уведомлений</string>
+    <string name="profile_notifications">Уведомления</string>
+    <string name="profile_logout">Выйти из аккаунта</string>
+    <string name="profile_logout_confirmation">Выйти из аккаунта?</string>
+    <string name="profile_logout_action">Выйти</string>
+    <string name="material_ground">Угодье</string>
+    <string name="material_book">Книга</string>
+    <string name="material_article">Статья</string>
+    <string name="material_saved">Сохранено</string>
+
+    <!-- Headers -->
+    <string name="regions_header_title">Регионы охоты</string>
+    <string name="regions_header_subtitle">Карты угодий, границы хозяйств и контакты егерей</string>
+    <string name="prey_header_title">Виды дичи</string>
+    <string name="prey_header_subtitle">Выберите зверя или птицу для подбора литературы</string>
+
+    <!-- Search Bars -->
+    <string name="search_regions_placeholder">Поиск по области или району</string>
+    <string name="search_prey_placeholder">Найти дичь, например: косуля</string>
+    <string name="clear_search_desc">Очистить</string>
+
+    <!-- Sections -->
+    <string name="available_regions">Доступные регионы</string>
+    <string name="popular_prey">Популярная дичь</string>
+
+    <!-- Filters & Sort -->
+    <string name="filter_all">Все</string>
+    <string name="filter_nearby">Рядом со мной</string>
+    <string name="filter_season_open">Сезон открыт</string>
+    <string name="filter_public">Общедоступные</string>
+
+    <string name="category_all">Все</string>
+    <string name="category_hoofed">Копытные</string>
+    <string name="category_upland">Боровая</string>
+    <string name="category_waterfowl">Водоплавающая</string>
+    <string name="category_fur">Пушные</string>
+
+    <string name="sort_alphabetical">По алфавиту</string>
+    <string name="sort_season_open_first">Сначала открыт сезон</string>
+    <string name="sort_desc">Сортировка</string>
+
+    <!-- Cards & List Items -->
+    <string name="season_open">Сезон открыт</string>
+    <string name="season_closed">Сезон закрыт</string>
+    <string name="prey_summary_format">Дичь: %1$s</string>
+    <string name="open_grounds_map">Открыть карту угодий →</string>
+    <string name="regions_summary_format">Регионы: %1$s</string>
+    <string name="open_literature">Открыть литературу →</string>
+    <string name="prey_card_info_format">%1$s • %2$s</string>
+
+    <!-- Empty States -->
+    <string name="no_regions_found">Регионы не найдены</string>
+    <string name="no_prey_found">Ничего не найдено</string>
+    <string name="reset_filters">Сбросить фильтры</string>
+
+    <!-- Placeholders -->
+    <string name="default_region_name">Регион</string>
+    <string name="default_prey_name">Дичь</string>
+    <string name="region_detail_placeholder">Заглушка экрана карты угодий: %1$s</string>
+    <string name="prey_detail_placeholder">Заглушка экрана дичи: %1$s</string>
+
+    <!-- Async Loading, Error, Empty states -->
+    <string name="error_loading_title">Ошибка получения данных</string>
+    <string name="error_loading_message">Не удалось загрузить информацию. Проверьте подключение и повторите попытку.</string>
+    <string name="error_loading_regions">Не удалось загрузить список регионов. Ошибка подключения.</string>
+    <string name="error_loading_prey">Не удалось загрузить список дичи. Ошибка подключения.</string>
+    <string name="retry_button">Повторить</string>
+    <string name="empty_data_title">Данные отсутствуют</string>
+    <string name="empty_data_message">Список пуст или ничего не найдено.</string>
+    <string name="empty_saved_books_title">Нет сохранённых книг</string>
+    <string name="empty_saved_books_message">Вы ещё не сохранили ни одной книги или статьи.</string>
+    <string name="profile_user_title">Профиль охотника</string>
+    <string name="profile_name">Иван Петрович Иванов</string>
+    <string name="profile_ticket">Охотничий билет: 77-012345</string>
+    <string name="profile_email">ivan.lesnik@example.com</string>
+    <string name="profile_region">Регион: Тверская область</string>
+    <string name="profile_saved_count">Сохранённые материалы: %1$d</string>
+    <string name="simulation_section_title">Настройки несинхронных вызовов</string>
+    <string name="simulate_error_toggle">Симулировать ошибку</string>
+    <string name="simulate_empty_toggle">Симулировать пустой ответ</string>
+    <string name="current_delay_label">Задержка загрузки: %1$d сек (настраиваемая)</string>
+    <string name="increase_delay_button">Увеличить задержку (+1 сек)</string>
+    <string name="reset_delay_button">Сбросить задержку (2 сек)</string>
+    <string name="reload_data_button">Обновить данные</string>
+    <string name="book_author_format">Автор: %1$s</string>
+    <string name="book_category_format">%1$s • %2$s</string>
+
+    <!-- Plurals -->
+    <plurals name="profile_material_count">
+        <item quantity="one">%1$d материал</item>
+        <item quantity="few">%1$d материала</item>
+        <item quantity="many">%1$d материалов</item>
+        <item quantity="other">%1$d материала</item>
+    </plurals>
+
+    <plurals name="grounds_count">
+        <item quantity="one">%1$d угодье</item>
+        <item quantity="few">%1$d угодья</item>
+        <item quantity="many">%1$d угодий</item>
+        <item quantity="other">%1$d угодий</item>
+    </plurals>
+
+    <plurals name="regions_count">
+        <item quantity="one">%1$d регион</item>
+        <item quantity="few">%1$d региона</item>
+        <item quantity="many">%1$d регионов</item>
+        <item quantity="other">%1$d регионов</item>
+    </plurals>
+
+    <plurals name="prey_count">
+        <item quantity="one">%1$d вид</item>
+        <item quantity="few">%1$d вида</item>
+        <item quantity="many">%1$d видов</item>
+        <item quantity="other">%1$d видов</item>
+    </plurals>
+
+    <plurals name="materials_count">
+        <item quantity="one">%1$d книга и статья</item>
+        <item quantity="few">%1$d книги и статьи</item>
+        <item quantity="many">%1$d книг и статей</item>
+        <item quantity="other">%1$d книг и статей</item>
+    </plurals>
 </resources>
